@@ -1425,20 +1425,12 @@ server.tool(
 );
 
 // Start receiving messages on stdio
+
+// Start receiving messages on stdio
 (async () => {
   try {
-    // Attempt initial server discovery
-    console.error("Attempting initial server discovery on startup...");
-    await discoverServer();
-    if (serverDiscovered) {
-      console.error(
-        `Successfully discovered server at ${discoveredHost}:${discoveredPort}`
-      );
-    } else {
-      console.error(
-        "Initial server discovery failed. Will try again when tools are used."
-      );
-    }
+    // Skip initial server discovery to avoid polluting stdout
+    // Server will be discovered when tools are actually used
 
     const transport = new StdioServerTransport();
 
